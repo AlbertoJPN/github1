@@ -1,0 +1,319 @@
+﻿<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Guía Interactiva: De Cero a GitHub Pages</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        .step-content, .solution-content {
+            display: none;
+        }
+        .step-content.active, .solution-content.active {
+            display: block;
+        }
+        .step-btn {
+            transition: all 0.2s ease-in-out;
+        }
+    </style>
+</head>
+<body class="bg-gray-50 text-gray-800">
+
+
+    <div class="container mx-auto max-w-4xl p-4 md:p-10">
+
+
+        <header class="text-center my-8 md:my-12">
+            <h1 class="text-4xl md:text-5xl font-bold text-blue-600 mb-4">Guía Interactiva</h1>
+            <p class="text-lg md:text-xl text-gray-600">De Cero a un Sitio Web Público con GitHub</p>
+        </header>
+
+
+        <section class="bg-white p-6 md:p-8 rounded-lg shadow-md mb-10">
+            <h2 class="text-2xl font-bold text-gray-900 mb-4">¡Bienvenido, Profesor!</h2>
+            <p class="text-lg leading-relaxed">
+                Esta guía interactiva está diseñada desde nuestra experiencia para ayudarte a publicar tus proyectos en la web. Nos saltaremos la jerga técnica y usaremos solo el navegador. Sigue los pasos o, si tienes problemas, usa la herramienta de diagnóstico al final.
+            </p>
+        </section>
+
+
+        <section id="how-to" class="mb-10">
+            <h2 class="text-3xl font-bold text-center text-gray-900 mb-8">El Proceso Paso a Paso</h2>
+            
+            <div id="step-nav" class="flex flex-col md:flex-row md:justify-center gap-2 md:gap-4 mb-8">
+                <button class="step-btn text-lg font-medium py-3 px-5 rounded-md border-2" data-step="1">1. Preparar Archivo</button>
+                <button class="step-btn text-lg font-medium py-3 px-5 rounded-md border-2" data-step="2">2. Crear Repositorio</button>
+                <button class="step-btn text-lg font-medium py-3 px-5 rounded-md border-2" data-step="3">3. Subir Archivo</button>
+                <button class="step-btn text-lg font-medium py-3 px-5 rounded-md border-2" data-step="4">4. Activar "Pages"</button>
+            </div>
+
+
+            <div id="step-content-area" class="bg-white p-6 md:p-10 rounded-lg shadow-lg min-h-[350px]">
+                
+                <div id="step-1" class="step-content space-y-6">
+                    <h3 class="text-2xl font-bold text-blue-600">Fase 1: Preparar tu Archivo (El Paso Clave)</h3>
+                    <p class="text-base">Antes de tocar GitHub, el éxito depende de un solo detalle: el nombre de tu archivo. Cuando un navegador visita un sitio web, busca automáticamente un archivo llamado <code class="bg-gray-200 p-1 rounded font-mono text-sm">index.html</code>.</p>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div class="bg-red-100 border-l-4 border-red-500 text-red-700 p-4 rounded">
+                            <h4 class="font-bold mb-1">¡No funcionará!</h4>
+                            <ul class="list-disc list-inside">
+                                <li><code class="font-mono text-sm">juego.html</code></li>
+                                <li><code class="font-mono text-sm">Index.html</code> (con 'I' mayúscula)</li>
+                            </ul>
+                        </div>
+                        <div class="bg-green-100 border-l-4 border-green-500 text-green-700 p-4 rounded">
+                            <h4 class="font-bold mb-1">¡Sí funcionará!</h4>
+                            <ul class="list-disc list-inside">
+                                <li><code class="font-mono text-sm">index.html</code> (todo minúsculas)</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="bg-yellow-100 border-l-4 border-yellow-500 text-yellow-800 p-4 rounded">
+                        <h4 class="font-bold">¡Cuidado con la "Doble Extensión"!</h4>
+                        <p class="mt-2">Muchos sistemas (como Windows) ocultan las extensiones. Si renombras <code class="font-mono text-sm">juego.html</code> a <code class="font-mono text-sm">index.html</code>, el nombre real podría ser <code class="font-mono text-sm">index.html.html</code>. GitHub no lo encontrará y te dará un error 404.</p>
+                        <p class="mt-2 text-sm"><b>Solución:</b> Activa "Ver extensiones de archivo" en tu explorador de archivos para asegurarte de que el nombre es exacto.</p>
+                    </div>
+                </div>
+
+
+                <div id="step-2" class="step-content space-y-6">
+                    <h3 class="text-2xl font-bold text-blue-600">Fase 2: Crear el "Contenedor" en GitHub</h3>
+                    <p>Un "repositorio" es simplemente la carpeta de tu proyecto en la nube. Vamos a crear uno.</p>
+                    <ol class="list-decimal list-inside space-y-3">
+                        <li><b>Inicia Sesión:</b> Ve a <a href="https://github.com/" target="_blank" class="text-blue-500 hover:underline">github.com</a> e inicia sesión.</li>
+                        <li><b>Nuevo Repositorio:</b> Haz clic en el icono <b class="font-mono">+</b> (esquina superior derecha) y selecciona <b>"New repository"</b>.</li>
+                        <li><b>Rellena los Datos:</b>
+                            <ul class="list-disc list-inside ml-6 mt-2 space-y-1">
+                                <li><b>Repository name:</b> Elige un nombre corto (ej. <code class="bg-gray-200 p-1 rounded font-mono text-sm">mi-juego-arcade</code>).</li>
+                                <li><b>Description:</b> (Opcional) Una frase que explique tu proyecto.</li>
+                                <li><b>Public:</b> <b class="text-red-600">DEBE</b> estar en "Público" para que GitHub Pages funcione gratis.</li>
+                                <li><b>IMPORTANTE:</b> Deja <b class="text-red-600">DESMARCADAS</b> todas las casillas de "Initialize this repository...".</li>
+                            </ul>
+                        </li>
+                        <li><b>Haz Clic:</b> Pulsa el botón verde <b>"Create repository"</b>.</li>
+                    </ol>
+                </div>
+                
+                <div id="step-3" class="step-content space-y-6">
+                    <h3 class="text-2xl font-bold text-blue-600">Fase 3: Subir tu Archivo (El "Commit")</h3>
+                    <p>Tu repositorio está vacío. Vamos a añadir tu <code class="bg-gray-200 p-1 rounded font-mono text-sm">index.html</code> preparado en la Fase 1.</p>
+                    <ol class="list-decimal list-inside space-y-3">
+                        <li><b>Busca el Enlace:</b> En la página de tu repositorio vacío, haz clic en <b>"uploading an existing file"</b>.</li>
+                        <li><b>Arrastra el Archivo:</b> Arrastra tu archivo <code class="bg-gray-200 p-1 rounded font-mono text-sm">index.html</code> desde tu escritorio hasta la caja gris del navegador.</li>
+                        <li><b>Guarda los Cambios ("Commit"):</b>
+                            <ul class="list-disc list-inside ml-6 mt-2 space-y-1">
+                                <li>Ve al final de la página, a la sección <b>"Commit changes"</b>.</li>
+                                <li>Escribe un mensaje corto en la primera caja (ej. <code class="bg-gray-200 p-1 rounded font-mono text-sm">Subida inicial del juego</code>).</li>
+                                <li>Pulsa el botón verde grande <b>"Commit changes"</b>.</li>
+                            </ul>
+                        </li>
+                        <li><b>Verificación:</b> Tras recargar la página, ahora deberías ver tu archivo <code class="bg-gray-200 p-1 rounded font-mono text-sm">index.html</code> en la lista. Si no lo ves, el "commit" (guardado) no se completó.</li>
+                    </ol>
+                </div>
+                
+                <div id="step-4" class="step-content space-y-6">
+                    <h3 class="text-2xl font-bold text-blue-600">Fase 4: Activar GitHub Pages (La Publicación)</h3>
+                    <p>Tu archivo ya está en la nube, pero aún no es un sitio web. Vamos a "activarlo".</p>
+                    <ol class="list-decimal list-inside space-y-3">
+                        <li><b>Ve a "Configuración" (Settings):</b> En la página principal de tu repositorio, busca y haz clic en la pestaña <b>"Settings"</b>.</li>
+                        <li><b>Busca "Páginas" (Pages):</b> En el menú de la izquierda, haz clic en <b>"Pages"</b>.</li>
+                        <li><b>Configura la Fuente:</b>
+                            <ul class="list-disc list-inside ml-6 mt-2 space-y-1">
+                                <li>Bajo "Source", selecciona <b>"Deploy from a branch"</b>.</li>
+                                <li>Bajo "Branch", selecciona <code class="bg-gray-200 p-1 rounded font-mono text-sm">main</code> (o <code class="bg-gray-200 p-1 rounded font-mono text-sm">master</code>) y deja la carpeta como <code class="bg-gray-200 p-1 rounded font-mono text-sm">/ (root)</code>.</li>
+                            </ul>
+                        </li>
+                        <li><b>Haz clic en "Save" (Guardar).</b></li>
+                        <li><b>¡PACIENCIA!</b> Tu sitio no estará listo al instante. Tarda de 1 a 5 minutos en publicarse.</li>
+                    </ol>
+                    <div class="bg-blue-100 border-l-4 border-blue-500 text-blue-700 p-4 rounded">
+                        <h4 class="font-bold">¡Felicidades! Lo has Conseguido.</h4>
+                        <p class="mt-2">Tras esperar unos minutos, tu sitio estará en vivo en una URL similar a: <code class="bg-gray-200 p-1 rounded font-mono text-sm">https://tu-usuario.github.io/tu-repositorio/</code></p>
+                    </div>
+                </div>
+
+
+            </div>
+        </section>
+
+
+        <div id="troubleshooting-btn-container" class="text-center my-10 hidden">
+            <button id="show-troubleshooting-btn" class="bg-yellow-500 text-yellow-900 font-bold py-3 px-6 rounded-lg shadow-md hover:bg-yellow-600 transition-all text-lg">
+                <span class="mr-2">🚨</span> ¿Ves un Error 404? Haz clic aquí
+            </button>
+        </div>
+
+
+        <section id="troubleshooting" class="bg-gray-900 text-white p-6 md:p-10 rounded-lg shadow-xl mb-10 hidden">
+            <h2 class="text-3xl font-bold text-center mb-4">Herramienta de Diagnóstico: Error 404</h2>
+            <p class="text-center text-lg text-gray-300 mb-8">¡No te frustres! Es un rito de iniciación. Selecciona tu "síntoma" exacto para ver la solución.</p>
+            
+            <select id="symptom-selector" class="w-full p-3 rounded-md bg-white text-gray-900 text-lg border-2 border-gray-300 focus:border-blue-500 focus:ring-2 focus:ring-blue-300">
+                <option value="">-- Selecciona tu síntoma exacto --</option>
+                <option value="causa-1">"Mi repositorio está vacío (no veo archivos)"</option>
+                <option value="causa-2">"Mi archivo en GitHub se llama index.html.html"</option>
+                <option value="causa-3">"Mi archivo se llama Juego.html (u otro nombre)"</option>
+                <option value="causa-4">"¡Arreglé todo, pero sigo viendo el 404!"</option>
+            </select>
+
+
+            <div id="solution-area" class="mt-6 min-h-[150px]">
+                
+                <div id="causa-1" class="solution-content bg-yellow-100 text-yellow-900 p-6 rounded-md shadow">
+                    <h4 class="text-xl font-bold mb-2">Causa 1: El Repositorio está Vacío</h4>
+                    <p><b>Diagnóstico:</b> El "commit" (guardado) de la Fase 3 no se completó.</p>
+                    <p class="mt-2"><b>Solución:</b> Repite la Fase 3. Asegúrate de pulsar el botón verde <b>"Commit changes"</b> al final y espera a ver tu archivo listado en el repositorio antes de continuar.</p>
+                </div>
+                
+                <div id="causa-2" class="solution-content bg-yellow-100 text-yellow-900 p-6 rounded-md shadow">
+                    <h4 class="text-xl font-bold mb-2">Causa 2: El Fantasma de la Doble Extensión</h4>
+                    <p><b>Diagnóstico:</b> El problema que descubrimos. Tu sistema operativo ocultó la extensión al renombrar el archivo.</p>
+                    <p class="mt-2"><b>Solución:</b> En GitHub, haz clic en el archivo <code class="bg-gray-200 text-gray-800 p-1 rounded font-mono text-sm">index.html.html</code>. Busca un icono de lápiz ("Edit this file"). Cambia el nombre en la parte superior borrando el <code class="bg-gray-200 text-gray-800 p-1 rounded font-mono text-sm">.html</code> extra. Baja al final y pulsa <b>"Commit changes"</b>.</p>
+                </div>
+                
+                <div id="causa-3" class="solution-content bg-yellow-100 text-yellow-900 p-6 rounded-md shadow">
+                    <h4 class="text-xl font-bold mb-2">Causa 3: El Nombre de Archivo Incorrecto</h4>
+                    <p><b>Diagnóstico:</b> GitHub Pages es literal y solo busca <code class="bg-gray-200 text-gray-800 p-1 rounded font-mono text-sm">index.html</code> (todo en minúsculas).</p>
+                    <p class="mt-2"><b>Solución:</b> Igual que la Causa 2. En GitHub, haz clic en tu archivo (ej. <code class="bg-gray-200 text-gray-800 p-1 rounded font-mono text-sm">Juego.html</code>), edita su nombre a <code class="bg-gray-200 text-gray-800 p-1 rounded font-mono text-sm">index.html</code> y guarda (Commit) los cambios.</p>
+                </div>
+                
+                <div id="causa-4" class="solution-content bg-yellow-100 text-yellow-900 p-6 rounded-md shadow">
+                    <h4 class="text-xl font-bold mb-2">Causa 4: La Caché del Navegador (El Error "Fantasma")</h4>
+                    <p><b>Diagnóstico:</b> Tu navegador guardó el error 404 de tus intentos anteriores y se niega a volver a comprobar la dirección. Te está mostrando un error "fantasma".</p>
+                    <p class="mt-2"><b>Solución (La Infalible):</b> Abre una <b>Nueva Ventana de Incógnito</b> (o "Privada") y pega tu enlace allí. Al no tener caché, cargará la versión real y funcional de tu sitio.</p>
+                </div>
+                
+                <div id="solucion-vacia" class="solution-content active text-center text-gray-400 p-6">
+                    <p class="text-lg">Selecciona un síntoma para ver la solución.</p>
+                </div>
+
+
+            </div>
+        </section>
+
+
+    </div>
+
+
+    <footer class="text-center py-8 mt-10 border-t border-gray-200 text-gray-500 text-sm">
+        <p class="mb-3">
+            <a rel="license" href="https://creativecommons.org/licenses/by-sa/4.0/">
+                <img alt="Licencia Creative Commons" style="border-width:0" src="https://licensebuttons.net/l/by-sa/4.0/88x31.png" class="mx-auto" />
+            </a>
+        </p>
+        <p>
+            Esta obra está bajo licencia 
+            <a rel="license" href="https://creativecommons.org/licenses/by-sa/4.0/" class="text-blue-500 hover:underline">
+                CC BY-SA 4.0
+            </a>.
+        </p>
+    </footer>
+
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            
+            const stepNav = document.getElementById('step-nav');
+            const stepButtons = stepNav.querySelectorAll('.step-btn');
+            const stepContents = document.getElementById('step-content-area').querySelectorAll('.step-content');
+            const troubleshootingBtnContainer = document.getElementById('troubleshooting-btn-container');
+            const troubleshootingSection = document.getElementById('troubleshooting');
+            const showTroubleshootingBtn = document.getElementById('show-troubleshooting-btn');
+
+
+            function showStep(stepNumber) {
+                stepContents.forEach(content => content.classList.remove('active'));
+                
+                stepButtons.forEach(btn => {
+                    btn.classList.remove('bg-blue-600', 'text-white', 'border-blue-600');
+                    btn.classList.add('bg-white', 'text-blue-600', 'border-blue-400', 'hover:bg-blue-50');
+                });
+
+
+                const activeContent = document.getElementById(`step-${stepNumber}`);
+                if (activeContent) {
+                    activeContent.classList.add('active');
+                }
+
+
+                const activeButton = stepNav.querySelector(`[data-step="${stepNumber}"]`);
+                if (activeButton) {
+                    activeButton.classList.add('bg-blue-600', 'text-white', 'border-blue-600');
+                    activeButton.classList.remove('bg-white', 'text-blue-600', 'border-blue-400', 'hover:bg-blue-50');
+                }
+
+
+                // Lógica de visibilidad del botón de errores y la sección
+                // 1. Oculta la sección de diagnóstico siempre que se cambia de paso.
+                troubleshootingSection.classList.add('hidden');
+
+
+                // 2. Muestra el *contenedor* del botón de ayuda solo si estamos en el paso 4.
+                if (stepNumber === '4') {
+                    troubleshootingBtnContainer.classList.remove('hidden');
+                    // 3. Asegúrate de que el botón en sí esté visible (por si se ocultó al usarse)
+                    showTroubleshootingBtn.classList.remove('hidden');
+                } else {
+                    troubleshootingBtnContainer.classList.add('hidden');
+                }
+            }
+
+
+            stepButtons.forEach(button => {
+                button.addEventListener('click', () => {
+                    const step = button.dataset.step;
+                    showStep(step);
+                });
+            });
+
+
+            showStep(1);
+
+
+            const symptomSelector = document.getElementById('symptom-selector');
+            const solutionArea = document.getElementById('solution-area');
+            const solutionContents = solutionArea.querySelectorAll('.solution-content');
+            const emptySolution = document.getElementById('solucion-vacia'); 
+
+
+
+
+            symptomSelector.addEventListener('change', () => {
+                const selectedSymptomId = symptomSelector.value;
+                
+                solutionContents.forEach(content => content.classList.remove('active'));
+                emptySolution.classList.remove('active');
+
+
+                if (selectedSymptomId) {
+                    const activeSolution = document.getElementById(selectedSymptomId);
+                    if (activeSolution) {
+                        activeSolution.classList.add('active');
+                    }
+                } else {
+                    emptySolution.classList.add('active');
+                }
+            });
+
+
+            // const showTroubleshootingBtn = document.getElementById('show-troubleshooting-btn'); // Declarado arriba
+            // const troubleshootingSection = document.getElementById('troubleshooting'); // Declarado arriba
+
+
+            showTroubleshootingBtn.addEventListener('click', () => {
+                troubleshootingSection.classList.remove('hidden');
+                showTroubleshootingBtn.classList.add('hidden');
+                troubleshootingSection.scrollIntoView({ behavior: 'smooth' });
+            });
+        });
+    </script>
+
+
+</body>
+</html>
